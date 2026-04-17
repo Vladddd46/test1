@@ -143,6 +143,17 @@ img {
   gap: 0.55rem;
 }
 
+@media (min-width: 769px) {
+  .site-header .nav {
+    margin-left: auto;
+    margin-right: 0.4rem;
+  }
+
+  .site-header .nav-list {
+    justify-content: flex-end;
+  }
+}
+
 .btn {
   display: inline-flex;
   align-items: center;
@@ -251,6 +262,12 @@ img {
   display: flex;
   align-items: center;
   gap: 0.9rem;
+}
+
+@media (min-width: 769px) {
+  .hero-actions {
+    margin-left: 0.45rem;
+  }
 }
 
 .hero-link {
