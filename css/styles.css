@@ -460,6 +460,16 @@ section {
   color: var(--ink);
 }
 
+.section-head h2 .heading-amp {
+  font-family: var(--font-sans);
+  font-size: 0.82em;
+  font-weight: 500;
+  font-style: italic;
+  color: var(--muted);
+  margin: 0 0.1em;
+  letter-spacing: 0.02em;
+}
+
 .section-head p {
   margin: 0;
   color: var(--muted);
