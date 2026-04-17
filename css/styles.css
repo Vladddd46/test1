@@ -261,13 +261,8 @@ img {
 .hero-actions {
   display: flex;
   align-items: center;
+  justify-content: flex-start;
   gap: 0.9rem;
-}
-
-@media (min-width: 769px) {
-  .hero-actions {
-    margin-left: 0.45rem;
-  }
 }
 
 .hero-link {
