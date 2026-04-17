@@ -3,6 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="logo.png" type="image/png" sizes="any" />
+    <link rel="apple-touch-icon" href="logo.png" />
     <title>Metanoia Soft — IT outsourcing & digital transformation</title>
     <meta
       name="description"
@@ -14,7 +16,7 @@
       href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=Inter:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/styles.css?v=5" />
   </head>
   <body>
     <header class="site-header">
@@ -55,27 +57,27 @@
               <a class="btn btn-primary" href="#contact">Get free consultation</a>
             </div>
           </div>
-          <aside class="hero-panel" aria-label="At a glance">
-            <h2>At a glance</h2>
+          <aside class="hero-panel hero-panel--animate" aria-label="At a glance">
+            <h2 class="glance-el">At a glance</h2>
             <div class="stat-row">
-              <div class="stat">
+              <div class="stat glance-el">
                 <strong>Direct engineers</strong>
                 <span>Work directly with the people building it.</span>
               </div>
-              <div class="stat">
+              <div class="stat glance-el">
                 <strong>Fast delivery</strong>
                 <span>Useful software in weeks, not months.</span>
               </div>
-              <div class="stat">
+              <div class="stat glance-el">
                 <strong>No bureaucracy</strong>
                 <span>No middle layers. No slow handoffs.</span>
               </div>
-              <div class="stat">
+              <div class="stat glance-el">
                 <strong>Practical execution</strong>
                 <span>We ship tools teams use every day.</span>
               </div>
             </div>
-            <p class="hero-panel-lead">
+            <p class="hero-panel-lead glance-el">
               Clear communication, fast decisions, real operational impact.
             </p>
           </aside>
@@ -90,26 +92,26 @@
               Business outcomes that strengthen your product and performance.
             </p>
           </div>
-          <div class="about-grid">
-            <div class="about-block">
+          <div class="about-grid about-grid--outcomes">
+            <div class="about-block outcome-card">
               <h3>Faster growth</h3>
               <p>
-                Better software helps you launch faster and grow revenue.
+                Launch faster and grow revenue sooner.
               </p>
             </div>
-            <div class="about-block">
+            <div class="about-block outcome-card">
               <h3>Scalable foundation</h3>
               <p>
                 Your product scales with demand without constant rework.
               </p>
             </div>
-            <div class="about-block">
+            <div class="about-block outcome-card">
               <h3>Reliable delivery</h3>
               <p>
-                Stable software reduces risk and supports daily performance.
+                Software you can rely on as your business grows.
               </p>
             </div>
-            <div class="about-block">
+            <div class="about-block outcome-card">
               <h3>Clear business impact</h3>
               <p>
                 Every release is tied to measurable business outcomes.
@@ -123,7 +125,7 @@
         <div class="container">
           <div class="section-head">
             <h2>What we build</h2>
-            <p>Practical software that helps teams move faster with less manual work.</p>
+            <p>Practical software your team uses every day.</p>
           </div>
           <div class="services-grid">
             <article class="service-card">
@@ -131,12 +133,12 @@
               <p>Dashboards and admin panels for daily operations.</p>
             </article>
             <article class="service-card">
-              <h3>Telegram bots</h3>
-              <p>Bots for support, notifications, and team workflows.</p>
+              <h3>Messaging tools and bots</h3>
+              <p>Support, notifications, and team workflows in chat.</p>
             </article>
             <article class="service-card">
               <h3>Automation systems</h3>
-              <p>Workflows that remove repetitive manual tasks.</p>
+              <p>Workflows that remove repetitive tasks.</p>
             </article>
             <article class="service-card">
               <h3>System integrations</h3>
@@ -485,6 +487,21 @@
     <script>
       document.getElementById("y").textContent = new Date().getFullYear();
     </script>
-    <script src="js/main.js" defer></script>
+    <noscript>
+      <style>
+        .about-grid--outcomes .outcome-card {
+          opacity: 1 !important;
+          transform: none !important;
+          animation: none !important;
+        }
+        .hero-panel.hero-panel--animate {
+          opacity: 1 !important;
+          transform: none !important;
+          -webkit-animation: none !important;
+          animation: none !important;
+        }
+      </style>
+    </noscript>
+    <script src="js/main.js?v=5" defer></script>
   </body>
 </html>
