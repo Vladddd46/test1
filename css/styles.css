@@ -668,6 +668,51 @@ section {
   line-height: 1.55;
 }
 
+/* ——— What we build (list layout, not card grid) ——— */
+#build .build-list {
+  max-width: 52rem;
+  margin-top: 0.5rem;
+  padding-top: 0.25rem;
+  border-top: 1px solid var(--line);
+}
+
+#build .build-row {
+  display: grid;
+  grid-template-columns: minmax(0, 13.5rem) minmax(0, 1fr);
+  gap: 0.35rem 2.25rem;
+  align-items: baseline;
+  padding: 1.2rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+#build .build-row:last-child {
+  border-bottom: none;
+}
+
+#build .build-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+  line-height: 1.35;
+}
+
+#build .build-desc {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+@media (max-width: 640px) {
+  #build .build-row {
+    grid-template-columns: 1fr;
+    gap: 0.35rem;
+    padding: 1.05rem 0;
+  }
+}
+
 /* ——— Stack ——— */
 .stack-wrap {
   margin-top: 2.25rem;
