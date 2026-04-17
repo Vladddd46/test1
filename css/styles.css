@@ -678,6 +678,57 @@ section {
   line-height: 1.55;
 }
 
+/* ——— Services & technologies — scroll reveal ——— */
+#services .services-head-reveal {
+  opacity: 0;
+  transform: translate3d(0, 12px, 0);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+#services .services-head-reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+#services .services-grid--reveal .service-reveal-card {
+  opacity: 0;
+  transform: translate3d(0, 12px, 0);
+  transition:
+    opacity 0.45s ease,
+    transform 0.45s ease,
+    box-shadow 0.22s ease,
+    border-color 0.22s ease;
+}
+
+#services .services-grid--reveal .service-reveal-card.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+#services .stack-wrap--reveal {
+  opacity: 0;
+  transform: translate3d(0, 10px, 0);
+  transition: opacity 0.45s ease 0.15s, transform 0.45s ease 0.15s;
+}
+
+#services .stack-wrap--reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #services .services-head-reveal,
+  #services .services-head-reveal.is-visible,
+  #services .services-grid--reveal .service-reveal-card,
+  #services .services-grid--reveal .service-reveal-card.is-visible,
+  #services .stack-wrap--reveal,
+  #services .stack-wrap--reveal.is-visible {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
 /* ——— What we build (list layout, not card grid) ——— */
 #build .build-list {
   max-width: 52rem;
@@ -778,6 +829,15 @@ section {
   border-radius: 6px;
   color: var(--ink-soft);
   border: 1px solid var(--line);
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+@media (hover: hover) {
+  .stack-group li:hover {
+    background: var(--line-strong);
+    color: var(--ink);
+    border-color: #bfb5a8;
+  }
 }
 
 /* ——— Cases ——— */
@@ -922,8 +982,10 @@ section {
 
 .team-card img {
   width: 100%;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 4 / 3.25;
   object-fit: cover;
+  /* Anchor crop to top of photo so heads are not cut off (cover + center crops top/bottom). */
+  object-position: center top;
   border-bottom: 1px solid var(--line);
 }
 
@@ -951,6 +1013,46 @@ section {
   font-size: 0.88rem;
   color: var(--muted);
   line-height: 1.5;
+}
+
+.team-grid--reveal .team-reveal-card {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+  transition:
+    opacity 0.45s ease,
+    transform 0.45s ease,
+    box-shadow 0.22s ease,
+    border-color 0.22s ease;
+}
+
+.team-grid--reveal .team-reveal-card.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+@media (hover: hover) {
+  .team-grid--reveal .team-reveal-card.is-visible:hover {
+    transform: translate3d(0, -4px, 0);
+    box-shadow: var(--shadow);
+    border-color: rgba(44, 82, 130, 0.28);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .team-grid--reveal .team-reveal-card,
+  .team-grid--reveal .team-reveal-card.is-visible {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  @media (hover: hover) {
+    .team-grid--reveal .team-reveal-card.is-visible:hover {
+      transform: none !important;
+      box-shadow: var(--shadow-sm) !important;
+      border-color: var(--line) !important;
+    }
+  }
 }
 
 /* ——— Contact ——— */

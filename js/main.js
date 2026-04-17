@@ -68,6 +68,122 @@
     }
   }
 
+  var servicesRoot = document.getElementById("services");
+  if (servicesRoot) {
+    var servicesHead = servicesRoot.querySelector(".services-head-reveal");
+    var serviceRevealCards = servicesRoot.querySelectorAll(".service-reveal-card");
+    var servicesStack = servicesRoot.querySelector(".stack-wrap--reveal");
+    var mqServices = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    function revealServices() {
+      void servicesRoot.offsetHeight;
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () {
+          if (servicesHead) servicesHead.classList.add("is-visible");
+          serviceRevealCards.forEach(function (el) {
+            el.classList.add("is-visible");
+          });
+          if (servicesStack) servicesStack.classList.add("is-visible");
+        });
+      });
+    }
+
+    function revealServicesStatic() {
+      if (servicesHead) servicesHead.classList.add("is-visible");
+      serviceRevealCards.forEach(function (el) {
+        el.classList.add("is-visible");
+      });
+      if (servicesStack) servicesStack.classList.add("is-visible");
+    }
+
+    if (mqServices.matches) {
+      revealServicesStatic();
+    } else {
+      var servicesObserveTarget = servicesRoot.querySelector(".services-grid--reveal") || servicesRoot;
+      if ("IntersectionObserver" in window) {
+        var ioSvc = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (!entry.isIntersecting) return;
+              revealServices();
+              ioSvc.disconnect();
+            });
+          },
+          { root: null, rootMargin: "0px 0px -8% 0px", threshold: 0.06 }
+        );
+        ioSvc.observe(servicesObserveTarget);
+        window.setTimeout(function () {
+          var anySvc = false;
+          if (servicesHead && servicesHead.classList.contains("is-visible")) anySvc = true;
+          serviceRevealCards.forEach(function (el) {
+            if (el.classList.contains("is-visible")) anySvc = true;
+          });
+          if (servicesStack && servicesStack.classList.contains("is-visible")) anySvc = true;
+          if (!anySvc) {
+            revealServices();
+            try {
+              ioSvc.disconnect();
+            } catch (e) {}
+          }
+        }, 400);
+      } else {
+        revealServices();
+      }
+    }
+  }
+
+  var teamCards = document.querySelectorAll(".team-grid--reveal .team-reveal-card");
+  if (teamCards.length) {
+    var mqTeam = window.matchMedia("(prefers-reduced-motion: reduce)");
+    function revealTeam() {
+      var wrap = document.querySelector(".team-grid--reveal");
+      if (wrap) {
+        void wrap.offsetHeight;
+      }
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () {
+          teamCards.forEach(function (el) {
+            el.classList.add("is-visible");
+          });
+        });
+      });
+    }
+    if (mqTeam.matches) {
+      teamCards.forEach(function (el) {
+        el.classList.add("is-visible");
+      });
+    } else {
+      var teamWrap = document.querySelector(".team-grid--reveal");
+      if (teamWrap && "IntersectionObserver" in window) {
+        var ioTeam = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (!entry.isIntersecting) return;
+              revealTeam();
+              ioTeam.disconnect();
+            });
+          },
+          { root: null, rootMargin: "0px 0px -8% 0px", threshold: 0.08 }
+        );
+        ioTeam.observe(teamWrap);
+        window.setTimeout(function () {
+          var anyTeam = false;
+          teamCards.forEach(function (el) {
+            if (el.classList.contains("is-visible")) anyTeam = true;
+          });
+          if (!anyTeam) {
+            revealTeam();
+            try {
+              ioTeam.disconnect();
+            } catch (e) {}
+          }
+        }, 400);
+      } else {
+        revealTeam();
+      }
+    }
+  }
+
   var form = document.getElementById("contact-form");
   var note = document.getElementById("form-note");
   if (form && note) {

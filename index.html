@@ -158,52 +158,52 @@
 
       <section id="services">
         <div class="container">
-          <div class="section-head">
+          <div class="section-head services-head-reveal">
             <h2>Services <span class="heading-amp">&amp;</span> technologies</h2>
             <p>
               One team for builds, integrations, AI workflows, and support.
             </p>
           </div>
-          <div class="services-grid">
-            <article class="service-card">
+          <div class="services-grid services-grid--reveal">
+            <article class="service-card service-reveal-card">
               <h3>Web development</h3>
               <p>Full-cycle web services and internal tools.</p>
             </article>
-            <article class="service-card">
+            <article class="service-card service-reveal-card">
               <h3>API integration</h3>
               <p>Connect payments, CRM, and third-party APIs reliably.</p>
             </article>
-            <article class="service-card">
+            <article class="service-card service-reveal-card">
               <h3>Custom software</h3>
               <p>Custom systems built for your exact operations.</p>
             </article>
-            <article class="service-card">
+            <article class="service-card service-reveal-card">
               <h3>Maintenance & support</h3>
               <p>Monitoring, releases, incident response, and support.</p>
             </article>
-            <article class="service-card">
+            <article class="service-card service-reveal-card">
               <h3>Mobile development</h3>
               <p>Cross-platform mobile apps aligned with your backend.</p>
             </article>
-            <article class="service-card">
+            <article class="service-card service-reveal-card">
               <h3>QA & testing</h3>
               <p>Structured testing for stable, predictable releases.</p>
             </article>
-            <article class="service-card">
+            <article class="service-card service-reveal-card">
               <h3>AI integration</h3>
               <p>Practical AI for assistants, classification, and automation.</p>
             </article>
-            <article class="service-card">
+            <article class="service-card service-reveal-card">
               <h3>Messaging apps &amp; bots</h3>
               <p>Bots and mini apps for onboarding and support.</p>
             </article>
-            <article class="service-card">
+            <article class="service-card service-reveal-card">
               <h3>WordPress development</h3>
               <p>Custom builds, updates, and ongoing support for business sites.</p>
             </article>
           </div>
 
-          <div class="stack-wrap">
+          <div class="stack-wrap stack-wrap--reveal">
             <h3>Technologies we use</h3>
             <div class="stack-columns">
               <div class="stack-group">
@@ -246,7 +246,7 @@
         </div>
       </section>
 
-      <section id="cases">
+      <section id="cases" class="section-alt">
         <div class="container">
           <div class="section-head">
             <h2>Selected cases</h2>
@@ -329,39 +329,38 @@
         <div class="container">
           <div class="section-head">
             <h2>Core team</h2>
-            <p>Senior specialists working with you from scope to launch.</p>
           </div>
-          <div class="team-grid">
-            <article class="team-card">
-              <img src="../org/staff_photos/vlad.jpg" alt="Vlad, Founder and Delivery Lead" />
+          <div class="team-grid team-grid--reveal">
+            <article class="team-card team-reveal-card">
+              <img src="../org/staff_photos/vitalik.jpg" alt="Vitaly, Founder and Delivery Lead" />
               <div class="team-body">
-                <h3>Vlad</h3>
-                <p class="team-role">Founder & Delivery Lead</p>
+                <h3>Vitaly</h3>
+                <p class="team-role">Founder &amp; Delivery Lead</p>
                 <p>Turns business goals into clear scope and weekly delivery.</p>
               </div>
             </article>
-            <article class="team-card">
-              <img src="../org/staff_photos/misha.jpg" alt="Misha, Backend Integration Engineer" />
+            <article class="team-card team-reveal-card">
+              <img src="../org/staff_photos/vlad.jpg" alt="Vladyslav, Automation and Data Engineer" />
               <div class="team-body">
-                <h3>Misha</h3>
+                <h3>Vladyslav</h3>
+                <p class="team-role">Automation &amp; Data Engineer</p>
+                <p>Builds data pipelines, background jobs, and reporting.</p>
+              </div>
+            </article>
+            <article class="team-card team-reveal-card">
+              <img src="../org/staff_photos/misha.jpg" alt="Michael, Backend Integration Engineer" />
+              <div class="team-body">
+                <h3>Michael</h3>
                 <p class="team-role">Backend Integration Engineer</p>
                 <p>Builds APIs, automation, and reliable system integrations.</p>
               </div>
             </article>
-            <article class="team-card">
+            <article class="team-card team-reveal-card">
               <img src="../org/staff_photos/kamilla.jpg" alt="Kamilla, Product Web Engineer" />
               <div class="team-body">
                 <h3>Kamilla</h3>
                 <p class="team-role">Product Web Engineer</p>
                 <p>Designs and ships interfaces teams adopt quickly.</p>
-              </div>
-            </article>
-            <article class="team-card">
-              <img src="../org/staff_photos/vitalik.jpg" alt="Vitalik, Automation and Data Engineer" />
-              <div class="team-body">
-                <h3>Vitalik</h3>
-                <p class="team-role">Automation & Data Engineer</p>
-                <p>Builds data pipelines, background jobs, and reporting.</p>
               </div>
             </article>
           </div>
@@ -477,8 +476,23 @@
           -webkit-animation: none !important;
           animation: none !important;
         }
+        .team-grid--reveal .team-reveal-card {
+          opacity: 1 !important;
+          transform: none !important;
+          transition: none !important;
+        }
+        #services .services-head-reveal,
+        #services .services-head-reveal.is-visible,
+        #services .services-grid--reveal .service-reveal-card,
+        #services .services-grid--reveal .service-reveal-card.is-visible,
+        #services .stack-wrap--reveal,
+        #services .stack-wrap--reveal.is-visible {
+          opacity: 1 !important;
+          transform: none !important;
+          transition: none !important;
+        }
       </style>
     </noscript>
-    <script src="js/main.js?v=5" defer></script>
+    <script src="js/main.js?v=7" defer></script>
   </body>
 </html>
