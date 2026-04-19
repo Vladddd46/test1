@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" href="logo.png" type="image/png" sizes="any" />
     <link rel="apple-touch-icon" href="logo.png" />
-    <title>Metanoia Soft — IT outsourcing & digital transformation</title>
+    <title>Metanoia Soft</title>
     <meta
       name="description"
       content="Ukraine-based IT outsourcing: web development, APIs, mobile, QA, AI integration, and Telegram solutions. Metanoia Soft — rethink your product with us."
@@ -55,6 +55,13 @@
             <p class="hero-pain">If your current systems hold back growth, we fix that.</p>
             <div class="hero-actions">
               <a class="btn btn-primary" href="#contact">Get free consultation</a>
+              <a
+                class="btn btn-outline"
+                href="https://calendly.com/vladddd461/30min"
+                data-config-link="calendlyUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+              >Book a call</a>
             </div>
           </div>
           <aside class="hero-panel hero-panel--animate" aria-label="At a glance">
@@ -369,27 +376,27 @@
 
       <section id="clients" class="section-alt">
         <div class="container">
-          <div class="section-head">
-            <h2>Who we serve</h2>
-            <p>Teams that get the most value from our approach.</p>
+          <div class="section-head clients-head-reveal">
+            <h2>Who we help most</h2>
+            <p>Teams that need custom software built, integrated, and maintained.</p>
           </div>
-          <div class="audience-grid">
-            <article class="audience-card">
+          <div class="audience-grid audience-grid--reveal">
+            <article class="audience-card audience-reveal-card">
               <h3>Small &amp; medium service businesses</h3>
               <p>
-                Tools, booking, CRM, and automation to reduce manual work.
+                Custom internal tools and systems that keep core operations dependable.
               </p>
             </article>
-            <article class="audience-card">
+            <article class="audience-card audience-reveal-card">
               <h3>Startup founders &amp; MVP builders</h3>
               <p>
-                Fast delivery to validate ideas and reach market faster.
+                Production software with tight first scope and room to extend.
               </p>
             </article>
-            <article class="audience-card">
+            <article class="audience-card audience-reveal-card">
               <h3>Agencies &amp; non-tech companies</h3>
               <p>
-                A technical extension when in-house capacity is missing.
+                Custom software delivery without hiring a full in-house engineering team.
               </p>
             </article>
           </div>
@@ -400,32 +407,54 @@
         <div class="container">
           <div class="section-head">
             <h2>Contact</h2>
-            <p>Share your goals and timeline. We reply with next steps.</p>
+            <p>Tell us what you need — we'll suggest a clear next step.</p>
           </div>
           <div class="contact-block">
             <div class="contact-info">
               <dl>
                 <div>
                   <dt>Email</dt>
-                  <dd><a href="mailto:hello@metanoia-soft.example">hello@metanoia-soft.example</a></dd>
+                  <dd>
+                    <a href="mailto:hello@metanoia-soft.example" data-config-email-link>hello@metanoia-soft.example</a>
+                  </dd>
                 </div>
                 <div>
                   <dt>Phone / messengers</dt>
-                  <dd>+380 (00) 000-00-00 · Telegram @your_handle_placeholder</dd>
-                </div>
-                <div>
-                  <dt>Location</dt>
-                  <dd>Ukraine · Remote-first collaboration (EU / US time zones on request)</dd>
+                  <dd>
+                    <span data-config-phone-display>+380 63 868 53 29</span><br />
+                    <a
+                      href="https://t.me/meta_yurii"
+                      data-config-link="telegramUrl"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >Telegram</a
+                    ><br />
+                    <a
+                      href="https://wa.me/380638685329"
+                      data-config-link="whatsappUrl"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >WhatsApp</a
+                    >
+                  </dd>
                 </div>
               </dl>
-              <p class="contact-note">
-                Replace placeholder contacts with real channels.
-              </p>
             </div>
             <form class="contact-form about-block about-block--flush" id="contact-form">
-              <h3>Write us a message</h3>
+              <div class="contact-book">
+                <h4 class="contact-book__title">Talk to us directly</h4>
+                <p class="contact-book__desc">Pick a time that works for you — 30 min intro call.</p>
+                <a
+                  class="btn btn-outline"
+                  href="https://calendly.com/vladddd461/30min"
+                  data-config-link="calendlyUrl"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >Book a call</a>
+              </div>
+              <h3>Tell us about your project</h3>
               <p class="form-intro">
-                Share your task and timeline. We create a draft email.
+                Share your project — we'll suggest next steps.
               </p>
               <label for="name">Your name</label>
               <input id="name" name="name" type="text" placeholder="John Doe" required />
@@ -441,11 +470,12 @@
                 id="message"
                 name="message"
                 rows="5"
-                placeholder="What are you building, timeline, budget range, and expected scope..."
+                placeholder="What are you building? (timeline, budget optional)"
                 required
               ></textarea>
 
-              <button class="btn btn-primary form-submit" type="submit">Send message</button>
+              <button class="btn btn-primary form-submit" type="submit">Get estimate</button>
+              <p class="form-note form-note--hint">We reply within 24 hours. Free consultation.</p>
               <p class="form-note" id="form-note" role="status" aria-live="polite"></p>
             </form>
           </div>
@@ -491,8 +521,17 @@
           transform: none !important;
           transition: none !important;
         }
+        #clients .clients-head-reveal,
+        #clients .clients-head-reveal.is-visible,
+        #clients .audience-grid--reveal .audience-reveal-card,
+        #clients .audience-grid--reveal .audience-reveal-card.is-visible {
+          opacity: 1 !important;
+          transform: none !important;
+          transition: none !important;
+        }
       </style>
     </noscript>
-    <script src="js/main.js?v=7" defer></script>
+    <script src="js/config.js?v=1"></script>
+    <script src="js/main.js?v=9" defer></script>
   </body>
 </html>

@@ -167,7 +167,11 @@ img {
   border: none;
   cursor: pointer;
   text-decoration: none;
-  transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease,
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
 }
 
 .btn-sm {
@@ -197,6 +201,21 @@ img {
   border-color: var(--ink-soft);
   color: var(--ink);
   text-decoration: none;
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--accent);
+  border: 1px solid rgba(44, 82, 130, 0.42);
+  box-shadow: none;
+}
+
+.btn-outline:hover {
+  background: var(--accent-tint);
+  border-color: var(--accent);
+  color: var(--accent-hover);
+  text-decoration: none;
+  box-shadow: none;
 }
 
 /* ——— Hero ——— */
@@ -262,7 +281,13 @@ img {
   display: flex;
   align-items: center;
   justify-content: flex-start;
+  flex-wrap: wrap;
   gap: 0.9rem;
+}
+
+.hero-actions .btn {
+  min-height: 2.75rem;
+  box-sizing: border-box;
 }
 
 .hero-link {
@@ -619,10 +644,43 @@ section {
   justify-self: start;
 }
 
+.contact-book {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+  margin: 0 0 1.125rem;
+  padding-bottom: 1.125rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.contact-book__title {
+  margin: 0 0 0.35rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  letter-spacing: 0.02em;
+}
+
+.contact-book__desc {
+  margin: 0 0 0.75rem;
+  font-size: 0.88rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
 .form-note {
   margin: 0.25rem 0 0;
   font-size: 0.82rem;
   color: var(--muted);
+}
+
+.form-note--hint {
+  margin-top: 0.3rem;
+}
+
+#form-note:empty {
+  display: none;
 }
 
 .form-note.is-success {
@@ -652,16 +710,43 @@ section {
 }
 
 .service-card {
+  position: relative;
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius);
   padding: 1.25rem 1.35rem;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.22s ease,
+    box-shadow 0.28s ease,
+    background 0.22s ease;
 }
 
-.service-card:hover {
-  border-color: var(--line-strong);
-  box-shadow: var(--shadow-sm);
+.service-card h3,
+.service-card p {
+  transition: color 0.22s ease;
+}
+
+@media (hover: hover) {
+  .service-card:hover {
+    transform: translateY(-5px);
+    border-color: #9aacbf;
+    box-shadow: var(--shadow);
+    background: var(--accent-tint);
+  }
+
+  /* Scroll-reveal sets transform on .is-visible; keep lift on hover. */
+  #services .services-grid--reveal .service-reveal-card.is-visible:hover {
+    transform: translateY(-5px);
+  }
+
+  .service-card:hover h3 {
+    color: var(--accent);
+  }
+
+  .service-card:hover p {
+    color: var(--ink-soft);
+  }
 }
 
 .service-card h3 {
@@ -695,9 +780,10 @@ section {
   transform: translate3d(0, 12px, 0);
   transition:
     opacity 0.45s ease,
-    transform 0.45s ease,
-    box-shadow 0.22s ease,
-    border-color 0.22s ease;
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.28s ease,
+    border-color 0.22s ease,
+    background 0.22s ease;
 }
 
 #services .services-grid--reveal .service-reveal-card.is-visible {
@@ -726,6 +812,15 @@ section {
     opacity: 1 !important;
     transform: none !important;
     transition: none !important;
+  }
+
+  .service-card {
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  }
+
+  .service-card:hover,
+  #services .services-grid--reveal .service-reveal-card.is-visible:hover {
+    transform: none !important;
   }
 }
 
@@ -960,6 +1055,52 @@ section {
   line-height: 1.55;
 }
 
+/* ——— Who we serve — modest scroll reveal ——— */
+#clients .clients-head-reveal {
+  opacity: 0;
+  transform: translate3d(0, 6px, 0);
+  transition: opacity 0.38s ease, transform 0.38s ease;
+}
+
+#clients .clients-head-reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+#clients .audience-grid--reveal .audience-reveal-card {
+  opacity: 0;
+  transform: translate3d(0, 5px, 0);
+  transition: opacity 0.36s ease, transform 0.36s ease;
+}
+
+#clients .audience-grid--reveal .audience-reveal-card:nth-child(1) {
+  transition-delay: 0.04s;
+}
+
+#clients .audience-grid--reveal .audience-reveal-card:nth-child(2) {
+  transition-delay: 0.08s;
+}
+
+#clients .audience-grid--reveal .audience-reveal-card:nth-child(3) {
+  transition-delay: 0.12s;
+}
+
+#clients .audience-grid--reveal .audience-reveal-card.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #clients .clients-head-reveal,
+  #clients .clients-head-reveal.is-visible,
+  #clients .audience-grid--reveal .audience-reveal-card,
+  #clients .audience-grid--reveal .audience-reveal-card.is-visible {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
 /* ——— Core team ——— */
 .team-grid {
   display: grid;
@@ -1171,8 +1312,13 @@ section {
   }
 
   .hero-actions {
-    align-items: flex-start;
+    align-items: stretch;
     flex-direction: column;
-    gap: 0.75rem;
+    gap: 1rem;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+    justify-content: center;
   }
 }
