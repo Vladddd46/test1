@@ -262,7 +262,7 @@
             </p>
           </div>
           <div class="cases-grid">
-            <article class="case-card">
+            <article class="case-card" data-case-key="clinic">
               <div class="case-visual" aria-hidden="true"></div>
               <div class="case-body">
                 <p class="case-meta">Service business · Web app</p>
@@ -279,7 +279,7 @@
                 </div>
               </div>
             </article>
-            <article class="case-card">
+            <article class="case-card" data-case-key="saas">
               <div class="case-visual" aria-hidden="true"></div>
               <div class="case-body">
                 <p class="case-meta">Startup · MVP</p>
@@ -296,7 +296,7 @@
                 </div>
               </div>
             </article>
-            <article class="case-card">
+            <article class="case-card" data-case-key="bot">
               <div class="case-visual" aria-hidden="true"></div>
               <div class="case-body">
                 <p class="case-meta">Automation · Telegram</p>
@@ -312,7 +312,7 @@
                 </div>
               </div>
             </article>
-            <article class="case-card">
+            <article class="case-card" data-case-key="crm">
               <div class="case-visual" aria-hidden="true"></div>
               <div class="case-body">
                 <p class="case-meta">Integration · Enterprise-ish</p>
@@ -483,6 +483,28 @@
       </section>
     </main>
 
+    <div class="case-modal" id="case-modal" aria-hidden="true">
+      <div class="case-modal__overlay"></div>
+      <div
+        class="case-modal__dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="case-modal-title"
+        tabindex="-1"
+      >
+        <button class="case-modal__close" type="button" aria-label="Close case details" data-case-close>&times;</button>
+        <p class="case-modal__meta" id="case-modal-meta"></p>
+        <h3 id="case-modal-title"></h3>
+        <img class="case-modal__image" id="case-modal-image" src="../org/staff_photos/vitalik.jpg" alt="Case preview" />
+        <p class="case-modal__text" id="case-modal-text"></p>
+        <p class="case-modal__long" id="case-modal-long">
+          Placeholder long description: architecture decisions, constraints, and delivery milestones for this case.
+        </p>
+        <div class="case-modal__links" id="case-modal-links"></div>
+        <div class="case-modal__tags" id="case-modal-tags"></div>
+      </div>
+    </div>
+
     <footer class="site-footer">
       <div class="container">
         <span>&copy; <span id="y"></span> Metanoia Soft. All rights reserved.</span>
@@ -532,6 +554,6 @@
       </style>
     </noscript>
     <script src="js/config.js?v=1"></script>
-    <script src="js/main.js?v=9" defer></script>
+    <script src="js/main.js?v=10" defer></script>
   </body>
 </html>

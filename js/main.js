@@ -270,6 +270,132 @@
     }
   }
 
+  var casesRoot = document.getElementById("cases");
+  var caseModal = document.getElementById("case-modal");
+  if (casesRoot && caseModal) {
+    var caseDetails = {
+      clinic: {
+        image: "../org/staff_photos/vitalik.jpg",
+        longDescription:
+          "Placeholder long description: patient routing, reminders, and internal scheduling flows mapped into one stable product.",
+        links: [
+          { label: "Similar project estimate", href: "#contact" },
+          { label: "Book a 30 min intro call", href: siteContacts.calendlyUrl || "#contact" }
+        ]
+      },
+      saas: {
+        image: "../org/staff_photos/vlad.jpg",
+        longDescription:
+          "Placeholder long description: lean scope, launch priorities, and post-release backlog prepared for predictable growth.",
+        links: [
+          { label: "Discuss MVP scope", href: "#contact" },
+          { label: "Book a discovery call", href: siteContacts.calendlyUrl || "#contact" }
+        ]
+      },
+      bot: {
+        image: "../org/staff_photos/misha.jpg",
+        longDescription:
+          "Placeholder long description: one command surface, task visibility, and routine reporting automated for daily operations.",
+        links: [
+          { label: "Discuss automation use case", href: "#contact" },
+          { label: "Book a technical call", href: siteContacts.calendlyUrl || "#contact" }
+        ]
+      },
+      crm: {
+        image: "../org/staff_photos/kamilla.jpg",
+        longDescription:
+          "Placeholder long description: integration contracts, retry logic, and reporting schema unified across multiple systems.",
+        links: [
+          { label: "Discuss integrations", href: "#contact" },
+          { label: "Book a planning call", href: siteContacts.calendlyUrl || "#contact" }
+        ]
+      }
+    };
+
+    var caseCards = casesRoot.querySelectorAll(".case-card");
+    var caseMeta = document.getElementById("case-modal-meta");
+    var caseTitle = document.getElementById("case-modal-title");
+    var caseText = document.getElementById("case-modal-text");
+    var caseLong = document.getElementById("case-modal-long");
+    var caseImage = document.getElementById("case-modal-image");
+    var caseLinks = document.getElementById("case-modal-links");
+    var caseTags = document.getElementById("case-modal-tags");
+    var caseDialog = caseModal.querySelector(".case-modal__dialog");
+    var lastFocused = null;
+
+    function openCaseModal(card) {
+      var caseKey = card.getAttribute("data-case-key");
+      var extra = caseDetails[caseKey] || {};
+      var metaEl = card.querySelector(".case-meta");
+      var titleEl = card.querySelector("h3");
+      var textEl = card.querySelector(".case-body p:not(.case-meta)");
+      var tagsEls = card.querySelectorAll(".case-tags span");
+
+      caseMeta.textContent = metaEl ? metaEl.textContent.trim() : "";
+      caseTitle.textContent = titleEl ? titleEl.textContent.trim() : "";
+      caseText.textContent = textEl ? textEl.textContent.trim() : "";
+      caseLong.textContent =
+        extra.longDescription ||
+        "Placeholder long description: business context, delivery process, and measurable outcomes for this project.";
+      caseImage.setAttribute("src", extra.image || "../org/staff_photos/vitalik.jpg");
+      caseImage.setAttribute("alt", (caseTitle.textContent || "Case") + " preview");
+
+      caseLinks.innerHTML = "";
+      var links = extra.links || [];
+      links.forEach(function (item) {
+        var link = document.createElement("a");
+        link.textContent = item.label;
+        link.setAttribute("href", item.href || "#contact");
+        if (/^https?:\/\//.test(item.href || "")) {
+          link.setAttribute("target", "_blank");
+          link.setAttribute("rel", "noopener noreferrer");
+        }
+        caseLinks.appendChild(link);
+      });
+
+      caseTags.innerHTML = "";
+      tagsEls.forEach(function (tagEl) {
+        var chip = document.createElement("span");
+        chip.textContent = tagEl.textContent.trim();
+        caseTags.appendChild(chip);
+      });
+
+      lastFocused = document.activeElement;
+      caseModal.classList.add("is-open");
+      caseModal.setAttribute("aria-hidden", "false");
+      document.body.classList.add("case-modal-open");
+      caseDialog.focus();
+    }
+
+    function closeCaseModal() {
+      caseModal.classList.remove("is-open");
+      caseModal.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("case-modal-open");
+      if (lastFocused && typeof lastFocused.focus === "function") {
+        lastFocused.focus();
+      }
+    }
+
+    caseCards.forEach(function (card) {
+      card.setAttribute("tabindex", "0");
+      card.setAttribute("role", "button");
+      card.setAttribute("aria-haspopup", "dialog");
+      card.addEventListener("click", function () {
+        openCaseModal(card);
+      });
+      card.addEventListener("keydown", function (event) {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          openCaseModal(card);
+        }
+      });
+    });
+
+    caseModal.querySelectorAll("[data-case-close]").forEach(function (el) {
+      el.addEventListener("click", closeCaseModal);
+    });
+  }
+
   var form = document.getElementById("contact-form");
   var note = document.getElementById("form-note");
   if (form && note) {
