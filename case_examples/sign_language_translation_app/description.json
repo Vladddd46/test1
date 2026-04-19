@@ -1,20 +1,18 @@
 {
   "name": "Sign language translation app",
   "area": "Healthcare",
-  "description": "Healthcare application focused on sign language translation, with strong emphasis on usability and accessibility for end users.",
+  "description": "Built a mobile application for sign language translation, enabling communication between deaf and hearing users with a focus on accessibility and usability.",
   "technologies": [
+    "React Native",
     "Node.js",
     "NestJS",
-    "ExpressJS",
-    "React Native",
-    "JavaScript",
-    "Mobile Application",
-    "Backend Development"
+    "JavaScript"
   ],
   "link": "https://play.google.com/store/apps/details?id=com.getbewarned.connectinterpreter&hl=ru&gl=US&pli=1",
   "highlights": [
-    "Created mobile application from scratch",
-    "Built backend architecture and APIs",
-    "Designed user-friendly interface focused on accessibility"
+    "Developed cross-platform mobile application with accessible interaction flows",
+    "Built backend services and APIs supporting translation workflows",
+    "Designed UI optimized for accessibility and non-standard user interaction",
+    "Worked on a product in a complex accessibility-focused domain"
   ]
 }

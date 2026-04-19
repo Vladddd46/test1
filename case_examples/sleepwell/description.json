@@ -1,18 +1,18 @@
 {
-  "name": "MVP for sleep tips & guidance app",
+  "name": "Sleep guidance app MVP",
   "area": "Web and mobile app (PWA)",
-  "description": "Development of a cross-platform application providing sleep improvement tips and guidance, available both as a web platform and a Progressive Web App (PWA).",
+  "description": "Built an MVP for a sleep guidance application delivering structured tips and content through a web platform and Progressive Web App.",
   "technologies": [
-    "React",
-    "Vue.js",
     "JavaScript",
     "Node.js",
+    "React",
     "PWA"
   ],
   "link": "https://sleep-well.coach/",
   "highlights": [
-    "Developed cross-platform solution (web + PWA)",
-    "Implemented responsive and user-friendly interface",
-    "Built backend for content delivery and user interaction"
+    "Built cross-platform MVP available as web app and PWA",
+    "Implemented structured content delivery for sleep guidance",
+    "Developed responsive interface for mobile and desktop usage",
+    "Built backend services for content management and user interaction"
   ]
 }

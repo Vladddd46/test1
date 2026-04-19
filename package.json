@@ -1,0 +1,7 @@
+{
+  "name": "metanoia-website",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/build-case-examples.mjs"
+  }
+}

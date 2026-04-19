@@ -274,116 +274,19 @@
   var caseModal = document.getElementById("case-modal");
   if (casesRoot && caseModal) {
     var CASES_PREVIEW_COUNT = 4;
-    var caseDetails = {
-      sign_language_translation_app: {
-        image: "case_examples/sign_language_translation_app/main.png",
-        description:
-          "Development of a healthcare application focused on sign language translation, with strong emphasis on usability and accessibility for end users.",
-        highlights: [
-          "Created mobile application from scratch",
-          "Built backend architecture and APIs",
-          "Designed user-friendly interface focused on accessibility"
-        ],
-        links: [
-          {
-            label: "View on Google Play",
-            href:
-              "https://play.google.com/store/apps/details?id=com.getbewarned.connectinterpreter&hl=ru&gl=US&pli=1"
-          },
-          { label: "Book a 30 min intro call", href: siteContacts.calendlyUrl || "#contact" }
-        ]
-      },
-      "3d_model_viewer": {
-        image: "case_examples/3d_model_viewer/main.png",
-        description:
-          "Integration of a scalable backend for 3D model processing and a user interface for uploading, managing, and launching 3D files.",
-        highlights: [
-          "Created complex backend architecture",
-          "Implemented high-load file processing solution",
-          "Designed and built database structure"
-        ],
-        links: [
-          { label: "View live project", href: "https://glb.ee/" },
-          { label: "Book a 30 min intro call", href: siteContacts.calendlyUrl || "#contact" }
-        ]
-      },
-      communication_app_for_deaf: {
-        image: "case_examples/communication_app_for_deaf/main.png",
-        description:
-          "Development of a specialized communication application for deaf and hearing-impaired users in the Arabic region, focusing on accessibility and real-time interaction.",
-        highlights: [
-          "Developed mobile application (React Native)",
-          "Built backend services and APIs",
-          "Designed accessible and user-friendly interface"
-        ],
-        links: [
-          {
-            label: "View on Google Play",
-            href: "https://play.google.com/store/apps/details?id=com.gpdit.amsaanpro&hl=ru&gl=US"
-          },
-          { label: "Book a 30 min intro call", href: siteContacts.calendlyUrl || "#contact" }
-        ]
-      },
-      sleepwell: {
-        image: "case_examples/sleepwell/main.png",
-        description:
-          "Development of a cross-platform application providing sleep improvement tips and guidance, available both as a web platform and a Progressive Web App (PWA).",
-        highlights: [
-          "Developed cross-platform solution (web + PWA)",
-          "Implemented responsive and user-friendly interface",
-          "Built backend for content delivery and user interaction"
-        ],
-        links: [
-          { label: "View live project", href: "https://sleep-well.coach/" },
-          { label: "Book a 30 min intro call", href: siteContacts.calendlyUrl || "#contact" }
-        ]
-      },
-      bookygram: {
-        image: "case_examples/bookygram/main.png",
-        description:
-          "A Telegram-based booking system that allows service providers to manage schedules and accept client bookings automatically without manual coordination.",
-        highlights: [
-          "Built multi-bot system for different user roles (clients, masters, admin)",
-          "Implemented real-time booking system with time slot management",
-          "Designed scalable scheduling logic with concurrent bookings support",
-          "Launched with real users (2 businesses, 80+ clients)",
-          "Integrated subscription-based monetization using Telegram Stars"
-        ],
-        links: [
-          { label: "Open Telegram bot", href: "https://t.me/bookygrammasterbot" },
-          { label: "Book a 30 min intro call", href: siteContacts.calendlyUrl || "#contact" }
-        ]
-      },
-      habitatoo: {
-        image: "case_examples/habitatoo/main.png",
-        description:
-          "A lightweight habit and goal tracking application inside Telegram, designed for fast daily interaction and clear progress visibility.",
-        highlights: [
-          "Built end-to-end product: UX, logic, and backend",
-          "Designed scalable data model for habits, tasks, and goals",
-          "Implemented real-time progress tracking system",
-          "Integrated secure Telegram-based authentication"
-        ],
-        links: [
-          { label: "Open Telegram app", href: "https://t.me/habitatoobot" },
-          { label: "Book a 30 min intro call", href: siteContacts.calendlyUrl || "#contact" }
-        ]
-      },
-      specterdent: {
-        image: "case_examples/specterdent/main.png",
-        description:
-          "Development of a dental clinic website with a focus on clear structure, service presentation, and user-friendly navigation for potential patients.",
-        highlights: [
-          "Developed full website (frontend and backend)",
-          "Implemented clear service structure and navigation",
-          "Optimized user experience for patient conversion"
-        ],
-        links: [
-          { label: "View live project", href: "https://specterdent.com.ua/" },
-          { label: "Book a 30 min intro call", href: siteContacts.calendlyUrl || "#contact" }
-        ]
-      }
-    };
+    var caseExamplesBase = window.CASE_EXAMPLES_BASE || {};
+    var caseDetails = {};
+    var calendlyHref = siteContacts.calendlyUrl || "#contact";
+    var calendlyLink = { label: "Book a 30 min intro call", href: calendlyHref };
+    Object.keys(caseExamplesBase).forEach(function (key) {
+      var b = caseExamplesBase[key];
+      caseDetails[key] = {
+        image: b.image,
+        description: b.description,
+        highlights: (b.highlights || []).slice(),
+        links: (b.links || []).concat([calendlyLink])
+      };
+    });
 
     var caseCards = casesRoot.querySelectorAll(".case-card");
     var casesToggle = casesRoot.querySelector("[data-cases-toggle]");
@@ -495,6 +398,13 @@
         lastFocused.focus();
       }
     }
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key !== "Escape") return;
+      if (!caseModal.classList.contains("is-open")) return;
+      event.preventDefault();
+      closeCaseModal();
+    });
 
     caseCards.forEach(function (card) {
       card.setAttribute("tabindex", "0");

@@ -1,7 +1,7 @@
 {
   "name": "Habitatoo",
   "area": "Telegram Mini App",
-  "description": "A lightweight habit and goal tracking application inside Telegram, designed for fast daily interaction and clear progress visibility.",
+  "description": "Built a habit and goal tracking application that helps users manage daily routines and track progress with a clear and structured workflow.",
   "technologies": [
     "Telegram Mini App",
     "JavaScript",
@@ -11,9 +11,9 @@
   ],
   "link": "https://t.me/habitatoobot",
   "highlights": [
-    "Built end-to-end product: UX, logic, and backend",
-    "Designed scalable data model for habits, tasks, and goals",
-    "Implemented real-time progress tracking system",
-    "Integrated secure Telegram-based authentication"
+    "Built end-to-end product including UX, business logic, and backend",
+    "Designed data model linking habits, tasks, and long-term goals",
+    "Implemented progress tracking based on combined habit and task data",
+    "Integrated secure user authentication via Telegram Web App"
   ]
 }
