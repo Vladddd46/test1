@@ -1,7 +1,7 @@
 {
   "name": "Sleep guidance app MVP",
   "area": "Web and mobile app (PWA)",
-  "description": "Built an MVP for a sleep guidance application delivering structured tips and content through a web platform and Progressive Web App.",
+  "description": "Built an MVP for a sleep guidance app that helps users improve routines through structured content and daily guidance across web and mobile.",
   "technologies": [
     "JavaScript",
     "Node.js",
@@ -10,9 +10,9 @@
   ],
   "link": "https://sleep-well.coach/",
   "highlights": [
-    "Built cross-platform MVP available as web app and PWA",
-    "Implemented structured content delivery for sleep guidance",
-    "Developed responsive interface for mobile and desktop usage",
-    "Built backend services for content management and user interaction"
+    "Delivered cross-platform MVP accessible as web app and PWA",
+    "Enabled structured content delivery for daily sleep guidance",
+    "Provided consistent user experience across mobile and desktop",
+    "Built backend to manage content and user interactions"
   ]
 }

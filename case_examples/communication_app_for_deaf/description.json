@@ -1,7 +1,7 @@
 {
   "name": "Communication software for deaf and hearing-impaired users",
   "area": "Healthcare",
-  "description": "Built a communication platform for deaf and hearing-impaired users in the Arabic region, enabling real-time interaction with a strong focus on accessibility and usability.",
+  "description": "Built a communication platform for deaf and hearing-impaired users in the Arabic region, enabling real-time interaction with accessible and intuitive user flows.",
   "technologies": [
     "Node.js",
     "NestJS",
@@ -11,9 +11,9 @@
   ],
   "link": "https://play.google.com/store/apps/details?id=com.gpdit.amsaanpro&hl=ru&gl=US",
   "highlights": [
-    "Developed cross-platform mobile application using React Native",
-    "Built backend services and APIs for real-time communication",
-    "Designed UI with accessibility-focused interaction patterns",
-    "Worked on a product tailored for non-standard user interaction scenarios"
+    "Enabled real-time communication between deaf and hearing users",
+    "Delivered cross-platform mobile experience with accessible interaction flows",
+    "Built backend services supporting communication and user data handling",
+    "Designed UI focused on accessibility and non-standard user interaction"
   ]
 }

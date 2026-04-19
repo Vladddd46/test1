@@ -3,11 +3,11 @@
 window.CASE_EXAMPLES_BASE = {
   "sign_language_translation_app": {
     "image": "case_examples/sign_language_translation_app/main.png",
-    "description": "Built a mobile application for sign language translation, enabling communication between deaf and hearing users with a focus on accessibility and usability.",
+    "description": "Built a mobile app that enables communication between deaf and hearing users through sign language translation, focusing on accessibility and ease of use.",
     "highlights": [
-      "Developed cross-platform mobile application with accessible interaction flows",
-      "Built backend services and APIs supporting translation workflows",
-      "Designed UI optimized for accessibility and non-standard user interaction",
+      "Enabled real-time communication between deaf and hearing users",
+      "Delivered accessible mobile experience with intuitive interaction flows",
+      "Supported translation workflows through backend services and APIs",
       "Worked on a product in a complex accessibility-focused domain"
     ],
     "links": [
@@ -19,11 +19,11 @@ window.CASE_EXAMPLES_BASE = {
   },
   "3d_model_viewer": {
     "image": "case_examples/3d_model_viewer/main.png",
-    "description": "Built a web platform for uploading, processing, and viewing 3D models with a scalable backend and user-friendly interface for managing 3D assets.",
+    "description": "Built a platform that enables businesses to upload, manage, and showcase 3D models, improving product presentation and user engagement.",
     "highlights": [
-      "Designed scalable backend for 3D file processing and storage",
-      "Implemented efficient upload and management flow for large 3D assets",
-      "Built structured database for handling models, metadata, and user actions"
+      "Enabled seamless upload and management of large 3D assets",
+      "Improved product visualization to increase user engagement",
+      "Built a scalable system to support growing content and users"
     ],
     "links": [
       {
@@ -34,12 +34,12 @@ window.CASE_EXAMPLES_BASE = {
   },
   "communication_app_for_deaf": {
     "image": "case_examples/communication_app_for_deaf/main.png",
-    "description": "Built a communication platform for deaf and hearing-impaired users in the Arabic region, enabling real-time interaction with a strong focus on accessibility and usability.",
+    "description": "Built a communication platform for deaf and hearing-impaired users in the Arabic region, enabling real-time interaction with accessible and intuitive user flows.",
     "highlights": [
-      "Developed cross-platform mobile application using React Native",
-      "Built backend services and APIs for real-time communication",
-      "Designed UI with accessibility-focused interaction patterns",
-      "Worked on a product tailored for non-standard user interaction scenarios"
+      "Enabled real-time communication between deaf and hearing users",
+      "Delivered cross-platform mobile experience with accessible interaction flows",
+      "Built backend services supporting communication and user data handling",
+      "Designed UI focused on accessibility and non-standard user interaction"
     ],
     "links": [
       {
@@ -50,12 +50,12 @@ window.CASE_EXAMPLES_BASE = {
   },
   "sleepwell": {
     "image": "case_examples/sleepwell/main.png",
-    "description": "Built an MVP for a sleep guidance application delivering structured tips and content through a web platform and Progressive Web App.",
+    "description": "Built an MVP for a sleep guidance app that helps users improve routines through structured content and daily guidance across web and mobile.",
     "highlights": [
-      "Built cross-platform MVP available as web app and PWA",
-      "Implemented structured content delivery for sleep guidance",
-      "Developed responsive interface for mobile and desktop usage",
-      "Built backend services for content management and user interaction"
+      "Delivered cross-platform MVP accessible as web app and PWA",
+      "Enabled structured content delivery for daily sleep guidance",
+      "Provided consistent user experience across mobile and desktop",
+      "Built backend to manage content and user interactions"
     ],
     "links": [
       {
@@ -66,13 +66,13 @@ window.CASE_EXAMPLES_BASE = {
   },
   "bookygram": {
     "image": "case_examples/bookygram/main.png",
-    "description": "Built a Telegram-based booking system that enables service providers to manage schedules, services, and client bookings with automated workflows and real-time availability.",
+    "description": "Built a Telegram-based booking system that allows service providers to manage schedules and accept client bookings automatically, reducing manual coordination and missed appointments.",
     "highlights": [
-      "Built multi-bot architecture for clients, service providers, admin, and referrals",
-      "Implemented real-time booking system with time slot and concurrent booking support",
-      "Designed scheduling logic with services, availability rules, and automated cleanup",
-      "Launched product with real users (2 businesses, 80+ clients)",
-      "Implemented subscription-based monetization using Telegram Stars"
+      "Enabled service providers to automate scheduling and client bookings",
+      "Reduced manual coordination through real-time availability and booking flows",
+      "Supported multiple roles (clients, providers, admin, referrals) within one system",
+      "Launched and validated with real users (2 businesses, 80+ clients)",
+      "Implemented subscription-based monetization via Telegram Stars"
     ],
     "links": [
       {
@@ -83,12 +83,12 @@ window.CASE_EXAMPLES_BASE = {
   },
   "habitatoo": {
     "image": "case_examples/habitatoo/main.png",
-    "description": "Built a habit and goal tracking application that helps users manage daily routines and track progress with a clear and structured workflow.",
+    "description": "Built a habit and goal tracking app that helps users stay consistent and track progress through simple daily workflows inside Telegram.",
     "highlights": [
-      "Built end-to-end product including UX, business logic, and backend",
-      "Designed data model linking habits, tasks, and long-term goals",
-      "Implemented progress tracking based on combined habit and task data",
-      "Integrated secure user authentication via Telegram Web App"
+      "Enabled users to track habits, tasks, and goals in one structured system",
+      "Simplified daily routine management with clear progress visibility",
+      "Connected habits and tasks to measure goal completion",
+      "Built and launched a full product inside Telegram environment"
     ],
     "links": [
       {
@@ -99,11 +99,11 @@ window.CASE_EXAMPLES_BASE = {
   },
   "specterdent": {
     "image": "case_examples/specterdent/main.png",
-    "description": "Development of a dental clinic website with a focus on clear structure, service presentation, and user-friendly navigation for potential patients.",
+    "description": "Built a website for a dental clinic with clear service structure, pricing presentation, and a simple patient inquiry flow.",
     "highlights": [
-      "Developed full website (frontend and backend)",
-      "Implemented clear service structure and navigation",
-      "Optimized user experience for patient conversion"
+      "Structured service pages and pricing for clear presentation",
+      "Improved navigation for straightforward patient journeys",
+      "Built and configured website using WordPress"
     ],
     "links": [
       {
