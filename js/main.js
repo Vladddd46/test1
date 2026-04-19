@@ -273,50 +273,128 @@
   var casesRoot = document.getElementById("cases");
   var caseModal = document.getElementById("case-modal");
   if (casesRoot && caseModal) {
+    var CASES_PREVIEW_COUNT = 4;
     var caseDetails = {
-      clinic: {
-        image: "../org/staff_photos/vitalik.jpg",
-        longDescription:
-          "Placeholder long description: patient routing, reminders, and internal scheduling flows mapped into one stable product.",
+      sign_language_translation_app: {
+        image: "case_examples/sign_language_translation_app/main.png",
+        description:
+          "Development of a healthcare application focused on sign language translation, with strong emphasis on usability and accessibility for end users.",
+        highlights: [
+          "Created mobile application from scratch",
+          "Built backend architecture and APIs",
+          "Designed user-friendly interface focused on accessibility"
+        ],
         links: [
-          { label: "Similar project estimate", href: "#contact" },
+          {
+            label: "View on Google Play",
+            href:
+              "https://play.google.com/store/apps/details?id=com.getbewarned.connectinterpreter&hl=ru&gl=US&pli=1"
+          },
           { label: "Book a 30 min intro call", href: siteContacts.calendlyUrl || "#contact" }
         ]
       },
-      saas: {
-        image: "../org/staff_photos/vlad.jpg",
-        longDescription:
-          "Placeholder long description: lean scope, launch priorities, and post-release backlog prepared for predictable growth.",
+      "3d_model_viewer": {
+        image: "case_examples/3d_model_viewer/main.png",
+        description:
+          "Integration of a scalable backend for 3D model processing and a user interface for uploading, managing, and launching 3D files.",
+        highlights: [
+          "Created complex backend architecture",
+          "Implemented high-load file processing solution",
+          "Designed and built database structure"
+        ],
         links: [
-          { label: "Discuss MVP scope", href: "#contact" },
-          { label: "Book a discovery call", href: siteContacts.calendlyUrl || "#contact" }
+          { label: "View live project", href: "https://glb.ee/" },
+          { label: "Book a 30 min intro call", href: siteContacts.calendlyUrl || "#contact" }
         ]
       },
-      bot: {
-        image: "../org/staff_photos/misha.jpg",
-        longDescription:
-          "Placeholder long description: one command surface, task visibility, and routine reporting automated for daily operations.",
+      communication_app_for_deaf: {
+        image: "case_examples/communication_app_for_deaf/main.png",
+        description:
+          "Development of a specialized communication application for deaf and hearing-impaired users in the Arabic region, focusing on accessibility and real-time interaction.",
+        highlights: [
+          "Developed mobile application (React Native)",
+          "Built backend services and APIs",
+          "Designed accessible and user-friendly interface"
+        ],
         links: [
-          { label: "Discuss automation use case", href: "#contact" },
-          { label: "Book a technical call", href: siteContacts.calendlyUrl || "#contact" }
+          {
+            label: "View on Google Play",
+            href: "https://play.google.com/store/apps/details?id=com.gpdit.amsaanpro&hl=ru&gl=US"
+          },
+          { label: "Book a 30 min intro call", href: siteContacts.calendlyUrl || "#contact" }
         ]
       },
-      crm: {
-        image: "../org/staff_photos/kamilla.jpg",
-        longDescription:
-          "Placeholder long description: integration contracts, retry logic, and reporting schema unified across multiple systems.",
+      sleepwell: {
+        image: "case_examples/sleepwell/main.png",
+        description:
+          "Development of a cross-platform application providing sleep improvement tips and guidance, available both as a web platform and a Progressive Web App (PWA).",
+        highlights: [
+          "Developed cross-platform solution (web + PWA)",
+          "Implemented responsive and user-friendly interface",
+          "Built backend for content delivery and user interaction"
+        ],
         links: [
-          { label: "Discuss integrations", href: "#contact" },
-          { label: "Book a planning call", href: siteContacts.calendlyUrl || "#contact" }
+          { label: "View live project", href: "https://sleep-well.coach/" },
+          { label: "Book a 30 min intro call", href: siteContacts.calendlyUrl || "#contact" }
+        ]
+      },
+      bookygram: {
+        image: "case_examples/bookygram/main.png",
+        description:
+          "A Telegram-based booking system that allows service providers to manage schedules and accept client bookings automatically without manual coordination.",
+        highlights: [
+          "Built multi-bot system for different user roles (clients, masters, admin)",
+          "Implemented real-time booking system with time slot management",
+          "Designed scalable scheduling logic with concurrent bookings support",
+          "Launched with real users (2 businesses, 80+ clients)",
+          "Integrated subscription-based monetization using Telegram Stars"
+        ],
+        links: [
+          { label: "Open Telegram bot", href: "https://t.me/bookygrammasterbot" },
+          { label: "Book a 30 min intro call", href: siteContacts.calendlyUrl || "#contact" }
+        ]
+      },
+      habitatoo: {
+        image: "case_examples/habitatoo/main.png",
+        description:
+          "A lightweight habit and goal tracking application inside Telegram, designed for fast daily interaction and clear progress visibility.",
+        highlights: [
+          "Built end-to-end product: UX, logic, and backend",
+          "Designed scalable data model for habits, tasks, and goals",
+          "Implemented real-time progress tracking system",
+          "Integrated secure Telegram-based authentication"
+        ],
+        links: [
+          { label: "Open Telegram app", href: "https://t.me/habitatoobot" },
+          { label: "Book a 30 min intro call", href: siteContacts.calendlyUrl || "#contact" }
+        ]
+      },
+      specterdent: {
+        image: "case_examples/specterdent/main.png",
+        description:
+          "Development of a dental clinic website with a focus on clear structure, service presentation, and user-friendly navigation for potential patients.",
+        highlights: [
+          "Developed full website (frontend and backend)",
+          "Implemented clear service structure and navigation",
+          "Optimized user experience for patient conversion"
+        ],
+        links: [
+          { label: "View live project", href: "https://specterdent.com.ua/" },
+          { label: "Book a 30 min intro call", href: siteContacts.calendlyUrl || "#contact" }
         ]
       }
     };
 
     var caseCards = casesRoot.querySelectorAll(".case-card");
+    var casesToggle = casesRoot.querySelector("[data-cases-toggle]");
+    var casesToggleLabel = casesToggle ? casesToggle.querySelector(".cases-toggle__label") : null;
+    var casesControls = casesRoot.querySelector(".cases-controls");
     var caseMeta = document.getElementById("case-modal-meta");
     var caseTitle = document.getElementById("case-modal-title");
     var caseText = document.getElementById("case-modal-text");
     var caseLong = document.getElementById("case-modal-long");
+    var caseHighlights = document.getElementById("case-modal-highlights");
+    var caseNotes = document.getElementById("case-modal-notes");
     var caseImage = document.getElementById("case-modal-image");
     var caseLinks = document.getElementById("case-modal-links");
     var caseTags = document.getElementById("case-modal-tags");
@@ -333,12 +411,54 @@
 
       caseMeta.textContent = metaEl ? metaEl.textContent.trim() : "";
       caseTitle.textContent = titleEl ? titleEl.textContent.trim() : "";
-      caseText.textContent = textEl ? textEl.textContent.trim() : "";
-      caseLong.textContent =
-        extra.longDescription ||
-        "Placeholder long description: business context, delivery process, and measurable outcomes for this project.";
+      var teaser = textEl ? textEl.textContent.trim() : "";
+      var mainDesc = (extra.description || "").trim();
+      var fallbackLong = (extra.longDescription || "").trim();
+
+      if (mainDesc) {
+        caseText.textContent = "";
+        caseText.style.display = "none";
+        caseLong.textContent = mainDesc;
+      } else {
+        caseText.textContent = teaser;
+        caseText.style.display = teaser ? "" : "none";
+        caseLong.textContent =
+          fallbackLong ||
+          "Placeholder long description: business context, delivery process, and measurable outcomes for this project.";
+      }
+      caseLong.style.display = caseLong.textContent ? "" : "none";
+
+      if (caseHighlights) {
+        caseHighlights.innerHTML = "";
+        caseHighlights.hidden = true;
+        if (extra.highlights && extra.highlights.length) {
+          var hlTitle = document.createElement("h4");
+          hlTitle.className = "case-modal__highlights-title";
+          hlTitle.textContent = "Highlights";
+          var hlList = document.createElement("ul");
+          hlList.className = "case-modal__highlights-list";
+          extra.highlights.forEach(function (line) {
+            var li = document.createElement("li");
+            li.textContent = line;
+            hlList.appendChild(li);
+          });
+          caseHighlights.appendChild(hlTitle);
+          caseHighlights.appendChild(hlList);
+          caseHighlights.hidden = false;
+        }
+      }
+
+      if (caseNotes) {
+        var noteText = (extra.notes || "").trim();
+        caseNotes.textContent = noteText;
+        caseNotes.hidden = !noteText;
+      }
       caseImage.setAttribute("src", extra.image || "../org/staff_photos/vitalik.jpg");
       caseImage.setAttribute("alt", (caseTitle.textContent || "Case") + " preview");
+      caseImage.onerror = function () {
+        caseImage.onerror = null;
+        caseImage.setAttribute("src", "../org/staff_photos/vitalik.jpg");
+      };
 
       caseLinks.innerHTML = "";
       var links = extra.links || [];
@@ -394,6 +514,36 @@
     caseModal.querySelectorAll("[data-case-close]").forEach(function (el) {
       el.addEventListener("click", closeCaseModal);
     });
+
+    if (caseCards.length > CASES_PREVIEW_COUNT && casesToggle) {
+      var expandedCases = false;
+
+      function renderCasesList() {
+        caseCards.forEach(function (card, index) {
+          var hideCard = !expandedCases && index >= CASES_PREVIEW_COUNT;
+          card.classList.toggle("is-hidden", hideCard);
+        });
+        casesRoot.classList.toggle("cases-expanded", expandedCases);
+        if (casesToggleLabel) {
+          casesToggleLabel.textContent = expandedCases
+            ? "Show fewer case studies"
+            : "View all case studies";
+        }
+      }
+
+      casesToggle.addEventListener("click", function () {
+        expandedCases = !expandedCases;
+        renderCasesList();
+        if (!expandedCases) {
+          casesRoot.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      });
+
+      renderCasesList();
+    } else if (casesControls) {
+      casesControls.style.display = "none";
+    }
+
   }
 
   var form = document.getElementById("contact-form");

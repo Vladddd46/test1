@@ -1,0 +1,17 @@
+{
+  "name": "3D model viewer",
+  "area": "Web platform for ecommerce",
+  "description": "Integration of a scalable backend for 3D model processing and a user interface for uploading, managing, and launching 3D files.",
+  "technologies": [
+    "Web Application",
+    "Node.js",
+    "JavaScript",
+    "ExpressJS"
+  ],
+  "link": "https://glb.ee/",
+  "highlights": [
+    "Created complex backend architecture",
+    "Implemented high-load file processing solution",
+    "Designed and built database structure"
+  ]
+}

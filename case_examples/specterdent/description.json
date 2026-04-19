@@ -1,0 +1,15 @@
+{
+  "name": "Dental clinic website",
+  "area": "Landing website",
+  "description": "Development of a dental clinic website with a focus on clear structure, service presentation, and user-friendly navigation for potential patients.",
+  "technologies": [
+    "WordPress",
+    "Frontend Development"
+  ],
+  "link": "https://specterdent.com.ua/",
+  "highlights": [
+    "Developed full website (frontend and backend)",
+    "Implemented clear service structure and navigation",
+    "Optimized user experience for patient conversion"
+  ]
+}

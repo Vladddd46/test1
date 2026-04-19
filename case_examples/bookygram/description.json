@@ -1,0 +1,19 @@
+{
+  "name": "Bookygram",
+  "area": "Booking & scheduling system",
+  "description": "A Telegram-based booking system that allows service providers to manage schedules and accept client bookings automatically without manual coordination.",
+  "technologies": [
+    "Python",
+    "Telegram Bot API",
+    "SQLite",
+    "APScheduler"
+  ],
+  "link": "https://t.me/bookygrammasterbot",
+  "highlights": [
+    "Built multi-bot system for different user roles (clients, masters, admin)",
+    "Implemented real-time booking system with time slot management",
+    "Designed scalable scheduling logic with concurrent bookings support",
+    "Launched with real users (2 businesses, 80+ clients)",
+    "Integrated subscription-based monetization using Telegram Stars"
+  ]
+}
