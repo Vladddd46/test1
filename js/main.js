@@ -456,47 +456,4 @@
 
   }
 
-  var form = document.getElementById("contact-form");
-  var note = document.getElementById("form-note");
-  if (form && note) {
-    form.addEventListener("submit", function (event) {
-      event.preventDefault();
-      note.textContent = "";
-      note.className = "form-note";
-
-      var name = form.name.value.trim();
-      var email = form.email.value.trim();
-      var company = form.company.value.trim();
-      var message = form.message.value.trim();
-
-      if (!name || !email || !message) {
-        note.textContent = "Please fill in name, email, and project details.";
-        note.classList.add("is-error");
-        return;
-      }
-
-      var subject = "Project inquiry — " + name;
-      var bodyLines = [
-        "Name: " + name,
-        "Email: " + email,
-        "Company: " + (company || "-"),
-        "",
-        "Project details:",
-        message
-      ];
-
-      var targetEmail = siteContacts.email || "hello@metanoia-soft.example";
-      var mailto =
-        "mailto:" + targetEmail +
-        "?subject=" +
-        encodeURIComponent(subject) +
-        "&body=" +
-        encodeURIComponent(bodyLines.join("\n"));
-
-      window.location.href = mailto;
-      note.textContent = "Draft prepared in your email client. We will reply soon.";
-      note.classList.add("is-success");
-      form.reset();
-    });
-  }
 })();
