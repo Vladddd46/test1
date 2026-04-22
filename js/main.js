@@ -24,6 +24,11 @@
 
   applyContactConfig();
 
+  var formNext = document.querySelector('#contact-form input[name="_next"]');
+  if (formNext) {
+    formNext.value = window.location.origin + "/thankyou.html";
+  }
+
   var toggle = document.querySelector(".nav-toggle");
   var nav = document.querySelector(".nav");
 
@@ -454,6 +459,22 @@
       casesControls.style.display = "none";
     }
 
+  }
+
+  var form = document.getElementById("contact-form");
+  var formNote = document.getElementById("form-note");
+  if (form && formNote) {
+    var params = new URLSearchParams(window.location.search);
+    if (params.get("form") === "sent") {
+      formNote.textContent = "Thanks! Your request has been sent.";
+      formNote.className = "form-note is-success";
+      if (window.history && window.history.replaceState) {
+        params.delete("form");
+        var query = params.toString();
+        var cleanUrl = window.location.pathname + (query ? "?" + query : "") + window.location.hash;
+        window.history.replaceState({}, document.title, cleanUrl);
+      }
+    }
   }
 
 })();
