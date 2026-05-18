@@ -691,6 +691,10 @@ section {
   color: #b91c1c;
 }
 
+.form-botcheck {
+  display: none;
+}
+
 /* ——— Services ——— */
 .services-grid {
   display: grid;
@@ -1271,22 +1275,22 @@ section {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 240px;
-  height: clamp(248px, 34vw, 300px);
+  min-height: 0;
+  height: auto;
   margin: 0 0 1.2rem;
-  padding: 0.75rem;
+  padding: 0;
   box-sizing: border-box;
-  background: #f6f7f9;
-  border: 1px solid var(--line);
-  border-radius: 12px;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
   overflow: hidden;
 }
 
 .case-modal__image {
   display: block;
   max-width: 100%;
-  max-height: 280px;
-  width: auto;
+  max-height: 72vh;
+  width: 100%;
   height: auto;
   object-fit: contain;
   object-position: center;

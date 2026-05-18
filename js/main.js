@@ -24,11 +24,6 @@
 
   applyContactConfig();
 
-  var formNext = document.querySelector('#contact-form input[name="_next"]');
-  if (formNext) {
-    formNext.value = window.location.origin + "/thankyou.html";
-  }
-
   var toggle = document.querySelector(".nav-toggle");
   var nav = document.querySelector(".nav");
 
@@ -464,6 +459,14 @@
   var form = document.getElementById("contact-form");
   var formNote = document.getElementById("form-note");
   if (form && formNote) {
+    var isFileProtocol = window.location.protocol === "file:";
+
+    if (isFileProtocol) {
+      formNote.textContent =
+        "The contact form does not work when index.html is opened as a file. Run a local server, then open http://localhost:8080";
+      formNote.className = "form-note is-error";
+    }
+
     var params = new URLSearchParams(window.location.search);
     if (params.get("form") === "sent") {
       formNote.textContent = "Thanks! Your request has been sent.";
@@ -475,6 +478,48 @@
         window.history.replaceState({}, document.title, cleanUrl);
       }
     }
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      if (isFileProtocol) {
+        return;
+      }
+
+      var submitBtn = form.querySelector(".form-submit");
+      var defaultLabel = submitBtn ? submitBtn.textContent : "";
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Sending…";
+      }
+      formNote.textContent = "";
+      formNote.className = "form-note";
+
+      fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        body: new FormData(form),
+      })
+        .then(function (response) {
+          return response.json();
+        })
+        .then(function (data) {
+          if (data && data.success) {
+            window.location.href = "thankyou.html";
+            return;
+          }
+          throw new Error((data && data.message) || "Submission failed");
+        })
+        .catch(function (err) {
+          var detail = err && err.message ? " " + err.message : "";
+          formNote.textContent =
+            "Could not send your request." + detail + " Please try again or email us directly.";
+          formNote.className = "form-note is-error";
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = defaultLabel;
+          }
+        });
+    });
   }
 
 })();
